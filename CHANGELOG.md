@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.3 (29 December 2026)
+
+- **Works on Forever v0.5.9**, next to v0.5.10. Nothing else changed.
+- On v0.5.9 it was tested with bots: a squad cleared the Deepvein on Heroic. The other four dungeons were only checked against that version's files.
+
 ## 0.5.2 (29 December 2026)
 
 - **Check for mod updates** in the launcher now finds new versions of Dungeons. On 0.5.1 it couldn't: use **Add from GitHub...** with `redhairss/xi-dungeons` once more to get this version.
