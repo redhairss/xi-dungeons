@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2 (29 December 2026)
+
+- **Check for mod updates** in the launcher now finds new versions of Dungeons. On 0.5.1 it couldn't: use **Add from GitHub...** with `redhairss/xi-dungeons` once more to get this version.
+- The dungeons are unchanged.
+
 ## 0.5.1 (29 December 2026): first public test
 
 - Five dungeons with four groups of enemies and three bosses each.

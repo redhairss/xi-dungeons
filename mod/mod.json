@@ -1,14 +1,28 @@
 {
   "id": "dungeons",
-  "name": "Dungeons",
-  "version": "0.5.1",
+  "name": "Dungeons (In testing)",
+  "version": "0.5.2",
   "author": "redhairss",
-  "description": "Five private dungeons for you and your squad, each with three bosses and three difficulties. Bosses pay Dungeon Coins for mythic weapons and pop items.",
+  "description": "In testing: five private dungeons for you and your squad, on Normal, Heroic or Mythic. Bosses pay Dungeon Coins for mythic weapons and pop items. Your reports set the difficulty.",
   "supports": [
     "v0.5.10"
   ],
   "modules": [
     "dungeons"
   ],
-  "install": "install.py"
+  "install": "install.py",
+  "update": {
+    "github": "redhairss/xi-dungeons",
+    "asset": "dungeons-*.zip"
+  },
+  "links": [
+    {
+      "name": "Readme",
+      "url": "https://github.com/redhairss/xi-dungeons#readme"
+    },
+    {
+      "name": "Feedback",
+      "url": "https://github.com/redhairss/xi-dungeons/issues"
+    }
+  ]
 }

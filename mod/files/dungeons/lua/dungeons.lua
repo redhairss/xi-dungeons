@@ -17,7 +17,7 @@ D.pending = {} -- by player id: the run that is being made for them
 D.fallen  = {}
 
 D.settings = { minLevel = 70, health = 1, damage = 1, payTimes = 1, tankHelp = 25, grip = 1.2, allTiers = false, crystals = true, mythics = true, mythicPrice = 1500, popPrice = 1 }
-D.VERSION  = '0.5.1'
+D.VERSION  = '0.5.2'
 D.standard = {}
 for key, value in pairs(D.settings) do
     D.standard[key] = value -- (a report says what somebody changed)

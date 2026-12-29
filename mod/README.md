@@ -2,7 +2,7 @@
 
 Five private dungeons for you and your squad, in places nothing else in the game uses. Each run is your own copy, with four groups of enemies and three bosses. Three difficulties, and coins that buy pop items and mythic weapons.
 
-> Version 0.5.1, tested on XI: Forever Offline v0.5.10. Played live by one player with one squad at level 75, on 0.4.1 and 0.5.0. The changes in 0.5.1 are only tested with bots.
+> Version 0.5.2, tested on XI: Forever Offline v0.5.10. Played live by one player with one squad at level 75, on 0.4.1 and 0.5.0. The changes in 0.5.1 are only tested with bots.
 
 **This is a public test, and the players decide where it goes.** The difficulties are a first try, balanced around a single squad. Your reports set the numbers, for these five dungeons and for the ones that come after them. How much more gets made depends on whether people play it. See **Help shape it** below. Back up your world before you turn it on.
 
