@@ -1,0 +1,9 @@
+# Dungeons: a private copy with none of its own enemies in it, only the doors on our route.
+instances:
+
+  forever_drownedreef:
+    entrance:   arrapago_reef
+    time_limit: 60
+    start:      [387.600, -11.500, 18.000, 164]
+    npcs:
+      - _1je

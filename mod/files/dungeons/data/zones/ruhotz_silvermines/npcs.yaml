@@ -1,0 +1,155 @@
+# The server knows these doors only as plain characters, so the game would not show or open them. Same fields as its real doors here.
+npcs:
+
+  17158371: # _kln
+    render:
+      look:
+        type:  door
+        model: null
+      door_id:      1852599135
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status: normal
+
+  17158373: # _klp
+    render:
+      look:
+        type:  door
+        model: null
+      door_id:      1886153567
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status: normal
+
+  17158353: # _kl5
+    render:
+      look:
+        type:  door
+        model: null
+      door_id:      896297823
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status: normal
+
+  17158352: # _kl4
+    render:
+      look:
+        type:  door
+        model: null
+      door_id:      879520607
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status: normal
+
+  17158354: # _kl6
+    render:
+      look:
+        type:  door
+        model: null
+      door_id:      913075039
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status: normal
+
+  17158365: # _klh
+    render:
+      look:
+        type:  door
+        model: null
+      door_id:      1751935839
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status: normal
+
+  17158369: # _kll
+    render:
+      look:
+        type:  door
+        model: null
+      door_id:      1819044703
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status: normal
+
+  17158370: # _klm
+    render:
+      look:
+        type:  door
+        model: null
+      door_id:      1835821919
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status: normal
+
+  17158372: # _klo
+    render:
+      look:
+        type:  door
+        model: null
+      door_id:      1869376351
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status: normal
+
+  17158374: # _klq
+    render:
+      look:
+        type:  door
+        model: null
+      door_id:      1902930783
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status: normal
+
+  17158376: # _kls
+    render:
+      look:
+        type:  door
+        model: null
+      door_id:      1936485215
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status: normal
+
+  17158347: # _2lz
+    render:
+      look:
+        type:  door
+        model: null
+      door_id:      2053911135
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status: normal
+
+  # These six are proper doors already, but tagged as Wings of the Goddess: with that expansion off the server hides them,
+  # and the game then shows them shut for good (the rocks before the foreman). No tag, no hiding.
+
+  17158368: # _klk
+    content: null
+
+  17158355: # _kl7
+    content: null
+
+  17158356: # _kl8
+    content: null
+
+  17158357: # _kl9
+    content: null
+
+  17158361: # _kld
+    content: null
+
+  17158367: # _klj
+    content: null

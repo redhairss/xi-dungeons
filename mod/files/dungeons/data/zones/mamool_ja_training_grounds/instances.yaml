@@ -1,0 +1,9 @@
+# Dungeons: a private copy with none of its own enemies in it, only the doors on our route.
+instances:
+
+  forever_fangpit:
+    entrance:   bhaflau_thickets
+    time_limit: 60
+    start:      [-60.200, -5.900, 27.500, 101]
+    npcs:
+      - _1uf

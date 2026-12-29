@@ -1,0 +1,5 @@
+# Tagged with an expansion: with that one off the server hides these doors, and the game shows them shut for good.
+npcs:
+
+  17002721: # _1je
+    content: null

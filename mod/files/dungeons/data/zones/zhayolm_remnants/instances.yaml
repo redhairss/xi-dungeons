@@ -1,0 +1,9 @@
+# Dungeons: a private copy with none of its own enemies in it, only the doors on our route.
+instances:
+
+  forever_clockwork:
+    entrance:   alzadaal_undersea_ruins
+    time_limit: 60
+    start:      [338.700, -0.400, -581.200, 187]
+    npcs:
+      - _210

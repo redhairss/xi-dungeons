@@ -1,0 +1,12 @@
+# Dungeons: a private copy with none of its own enemies in it, only the doors on our route.
+instances:
+
+  forever_emberforge:
+    entrance:   mount_zhayolm
+    time_limit: 60
+    start:      [125.200, -39.100, 18.800, 230]
+    npcs:
+      - _1rn
+      - _1rm
+      - _1rl
+      - _1rf

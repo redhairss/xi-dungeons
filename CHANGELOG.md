@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.5.1 (29 December 2026): first public test
+
+- Five dungeons with four groups of enemies and three bosses each.
+- **Normal, Heroic and Mythic.** A clear opens the next difficulty of that dungeon and pays 15, 30 or 50 coins.
+- Heroic and Mythic groups have a leader with boss tricks.
+- A Scout who walks ahead, and crystals along the way, for everybody: no add-on needed.
+- Squad mates who stay behind on the way are brought back to you.
+- `!dungeon report` saves your runs as a file to post.
+- A shop with pop items for more than 70 monsters, and mythic weapons.

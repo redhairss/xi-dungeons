@@ -1,0 +1,18 @@
+# only on the maker's computer: players' reports, old versions, live tests, drafts
+dist/
+__pycache__/
+reports/
+original/
+squads/
+maps/
+local/
+tests/live_bots.lua
+tests/run_live.sh
+tests/visitor.py
+tests/world.py
+tests/trace.py
+tests/look.sh
+tests/show.sh
+tests/mod_*.py
+tools/*
+!tools/release.py
