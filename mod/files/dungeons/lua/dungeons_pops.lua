@@ -1,16 +1,16 @@
 -- Written by tools/build_pops.py from the server's own files: the pop items of the coin shop. Prices here, or all of them at
 -- once with popPrice in dungeons_settings.lua. A group shows only where its expansion (tag) is switched on.
--- { monster, price, { { item, how many, can only hold one }, ... }, where, gear, { zone, the ???, its place }, monster }
+-- { monster, price, { { item, how many, can only hold one }, ... }, where, gear, { zone, the ???, its place }, monster, how hard }
 return
 {
     { title = 'Land kings', tag = 'ROTZ', stock =
     {
-        { 'Fafnir', 75, { { xi.item.JUG_OF_HONEY_WINE, 1, true } }, 'Dragon\'s Aery (X 82, Z 42)', 'Andvaranauts, Aegishjalmr, Balmung, Hrotti, Ridill, abjurations', { 154, 'qm_fafnir', { 82.326, 6.870, 42.042, 0.000 } }, 'Fafnir' },
-        { 'Nidhogg', 60, { { xi.item.CUP_OF_SWEET_TEA, 1, true } }, 'Dragon\'s Aery (X 82, Z 42)', 'abjurations', { 154, 'qm_fafnir', { 82.326, 6.870, 42.042, 0.000 } }, 'Nidhogg' },
-        { 'Adamantoise', 45, { { xi.item.CLUMP_OF_BLUE_PONDWEED, 1, true } }, 'Valley of Sorrows (X 1, Z -36)', 'Sipar, Heavy Cuirass', { 128, 'qm_adamantoise', { 0.895, 0.019, -35.588, 0.000 } }, 'Adamantoise' },
-        { 'Aspidochelone', 90, { { xi.item.CLUMP_OF_RED_PONDWEED, 1, true } }, 'Valley of Sorrows (X 1, Z -36)', 'Sipar, Heavy Cuirass, abjurations', { 128, 'qm_adamantoise', { 0.895, 0.019, -35.588, 0.000 } }, 'Aspidochelone' },
+        { 'Fafnir', 75, { { xi.item.JUG_OF_HONEY_WINE, 1, true } }, 'Dragon\'s Aery (X 82, Z 42)', 'Andvaranauts, Aegishjalmr, Balmung, Hrotti, Ridill, abjurations', { 154, 'qm_fafnir', { 82.326, 6.870, 42.042, 0.000 } }, 'Fafnir', 'hard' },
+        { 'Nidhogg', 60, { { xi.item.CUP_OF_SWEET_TEA, 1, true } }, 'Dragon\'s Aery (X 82, Z 42)', 'abjurations', { 154, 'qm_fafnir', { 82.326, 6.870, 42.042, 0.000 } }, 'Nidhogg', 'hard' },
+        { 'Adamantoise', 45, { { xi.item.CLUMP_OF_BLUE_PONDWEED, 1, true } }, 'Valley of Sorrows (X 1, Z -36)', 'Sipar, Heavy Cuirass', { 128, 'qm_adamantoise', { 0.895, 0.019, -35.588, 0.000 } }, 'Adamantoise', 'mages' },
+        { 'Aspidochelone', 90, { { xi.item.CLUMP_OF_RED_PONDWEED, 1, true } }, 'Valley of Sorrows (X 1, Z -36)', 'Sipar, Heavy Cuirass, abjurations', { 128, 'qm_adamantoise', { 0.895, 0.019, -35.588, 0.000 } }, 'Aspidochelone', 'mages' },
         { 'Behemoth', 45, { { xi.item.BEASTLY_SHANK, 1, true } }, 'Behemoth\'s Dominion (X -269, Z 74)', 'Thundercloud, Comet Tail', { 127, 'qm_behemoth', { -269.350, -19.778, 74.269, 0.000 } }, 'Behemoth' },
-        { 'King Behemoth', 120, { { xi.item.SAVORY_SHANK, 1, true } }, 'Behemoth\'s Dominion (X -269, Z 74)', 'Pixie Earring, Defending Ring, abjurations', { 127, 'qm_behemoth', { -269.350, -19.778, 74.269, 0.000 } }, 'King_Behemoth' },
+        { 'King Behemoth', 120, { { xi.item.SAVORY_SHANK, 1, true } }, 'Behemoth\'s Dominion (X -269, Z 74)', 'Pixie Earring, Defending Ring, abjurations', { 127, 'qm_behemoth', { -269.350, -19.778, 74.269, 0.000 } }, 'King_Behemoth', 'hard' },
     } },
     { title = 'Sky', tag = 'ROTZ', stock =
     {
@@ -18,19 +18,19 @@ return
         { 'Seiryu', 45, { { xi.item.GEM_OF_THE_EAST, 1, true }, { xi.item.SPRINGSTONE, 1, true } }, 'Ru\'Aun Gardens (X 569, Z -82)', 'East Wind, Seiryu\'s Sword, Seiryu\'s Kote, abjurations', { 130, 'qm2', { 569.416, -70.019, -82.270, 0.000 } }, 'Seiryu' },
         { 'Byakko', 45, { { xi.item.GEM_OF_THE_WEST, 1, true }, { xi.item.AUTUMNSTONE, 1, true } }, 'Ru\'Aun Gardens (X -411, Z 400)', 'Zephyr, Byakko\'s Axe, Byakko\'s Haidate, abjurations', { 130, 'qm3', { -411.208, -70.019, 400.170, 0.000 } }, 'Byakko' },
         { 'Suzaku', 45, { { xi.item.GEM_OF_THE_SOUTH, 1, true }, { xi.item.SUMMERSTONE, 1, true } }, 'Ru\'Aun Gardens (X -511, Z -269)', 'Antarctic Wind, Suzaku\'s Sune-ate, Suzaku\'s Scythe, abjurations', { 130, 'qm4', { -510.641, -70.019, -269.123, 0.000 } }, 'Suzaku' },
-        { 'Kirin', 150, { { xi.item.SEAL_OF_GENBU, 1, true }, { xi.item.SEAL_OF_SEIRYU, 1, true }, { xi.item.SEAL_OF_BYAKKO, 1, true }, { xi.item.SEAL_OF_SUZAKU, 1, true } }, 'Shrine of Ru\'Avitau (X -79, Z 0)', 'Kirin\'s Pole, Kirin\'s Osode, abjurations', { 178, 'qm2', { -79.066, 32.574, 0.000, 0.000 } }, 'Kirin' },
+        { 'Kirin', 150, { { xi.item.SEAL_OF_GENBU, 1, true }, { xi.item.SEAL_OF_SEIRYU, 1, true }, { xi.item.SEAL_OF_BYAKKO, 1, true }, { xi.item.SEAL_OF_SUZAKU, 1, true } }, 'Shrine of Ru\'Avitau (X -79, Z 0)', 'Kirin\'s Pole, Kirin\'s Osode, abjurations', { 178, 'qm2', { -79.066, 32.574, 0.000, 0.000 } }, 'Kirin', 'hard' },
         { 'Ullikummi', 15, { { xi.item.CHUNK_OF_DIORITE, 1, true } }, 'Shrine of Ru\'Avitau (X 740, Z -580)', 'Ulfhedinn Axe, abjurations', { 178, 'qm3', { 740.000, -99.924, -580.000, 0.000 } }, 'Ullikummi' },
         { 'Olla Grande', 15, { { xi.item.FLASK_OF_ROMAEVE_SPRING_WATER, 1, true } }, 'Shrine of Ru\'Avitau (X 850, Z 90)', 'Skofnung, abjurations', { 178, 'qm1', { 849.743, 0.000, 90.460, 0.000 } }, 'Olla_Grande' },
     } },
     { title = 'Sea', tag = 'COP', stock =
     {
         { 'Ix\'aern', 20, { { xi.item.HIGH_QUALITY_AERN_ORGAN, 3 } }, 'Grand Palace of Hu\'Xzoi, one of 2 spots', 'Vice of Antipathy', { 34, 'qm_ixaern_mnk', { 460.000, 0.000, 540.000, 128.000 } }, 'Ixaern_MNK' },
-        { 'Jailer of Fortitude', 30, { { xi.item.GHRAH_M_CHIP, 12 } }, 'Garden of Ru\'Hmet, one of 5 spots', 'Fortitude Axe, Fortitude Torque', { 35, 'qm_jailer_of_fortitude', { -260.000, 0.000, 45.000, 192.000 } }, 'Jailer_of_Fortitude' },
+        { 'Jailer of Fortitude', 30, { { xi.item.GHRAH_M_CHIP, 12 } }, 'Garden of Ru\'Hmet, one of 5 spots', 'Fortitude Axe, Fortitude Torque', { 35, 'qm_jailer_of_fortitude', { -260.000, 0.000, 45.000, 192.000 } }, 'Jailer_of_Fortitude', 'mages' },
         { 'Jailer of Faith', 30, { { xi.item.HIGH_QUALITY_EUVHI_ORGAN, 1 } }, 'Garden of Ru\'Hmet, one of 5 spots', 'Faith Baghnakhs, Faith Torque', { 35, 'qm_jailer_of_faith', { -580.000, 0.000, -645.000, 64.000 } }, 'Jailer_of_Faith' },
-        { 'Jailer of Hope', 75, { { xi.item.FIRST_VIRTUE, 1 }, { xi.item.DEED_OF_PLACIDITY, 1 }, { xi.item.HIGH_QUALITY_PHUABO_ORGAN, 1 } }, 'Al\'Taieu (X -693, Z -62)', 'Hope Staff, Hope Torque', { 33, 'qm_jailer_of_hope', { -693.430, -1.696, -62.040, 0.000 } }, 'Jailer_of_Hope' },
-        { 'Jailer of Justice', 75, { { xi.item.SECOND_VIRTUE, 1 }, { xi.item.DEED_OF_MODERATION, 1 }, { xi.item.HIGH_QUALITY_XZOMIT_ORGAN, 1 } }, 'Al\'Taieu (X -278, Z -463)', 'Justice Sword, Justice Torque', { 33, 'qm_jailer_of_justice', { -278.387, 0.000, -463.111, 0.000 } }, 'Jailer_of_Justice' },
-        { 'Jailer of Prudence', 75, { { xi.item.THIRD_VIRTUE, 1 }, { xi.item.DEED_OF_SENSIBILITY, 1 }, { xi.item.HIGH_QUALITY_HPEMDE_ORGAN, 1 } }, 'Al\'Taieu (X 707, Z 22)', 'Prudence Rod, Prudence Torque', { 33, 'qm_jailer_of_prudence', { 706.881, -1.037, 22.059, 0.000 } }, 'Jailer_of_Prudence' },
-        { 'Jailer of Love', 240, { { xi.item.FOURTH_VIRTUE, 1 }, { xi.item.FIFTH_VIRTUE, 1 }, { xi.item.SIXTH_VIRTUE, 1 } }, 'Al\'Taieu (X 432, Z -604)', 'Love Halberd, Love Torque', { 33, 'qm_jailer_of_love', { 431.522, -0.912, -603.503, 0.000 } }, 'Jailer_of_Love' },
+        { 'Jailer of Hope', 75, { { xi.item.FIRST_VIRTUE, 1 }, { xi.item.DEED_OF_PLACIDITY, 1 }, { xi.item.HIGH_QUALITY_PHUABO_ORGAN, 1 } }, 'Al\'Taieu (X -693, Z -62)', 'Hope Staff, Hope Torque', { 33, 'qm_jailer_of_hope', { -693.430, -1.696, -62.040, 0.000 } }, 'Jailer_of_Hope', 'hard' },
+        { 'Jailer of Justice', 75, { { xi.item.SECOND_VIRTUE, 1 }, { xi.item.DEED_OF_MODERATION, 1 }, { xi.item.HIGH_QUALITY_XZOMIT_ORGAN, 1 } }, 'Al\'Taieu (X -278, Z -463)', 'Justice Sword, Justice Torque', { 33, 'qm_jailer_of_justice', { -278.387, 0.000, -463.111, 0.000 } }, 'Jailer_of_Justice', 'hard' },
+        { 'Jailer of Prudence', 75, { { xi.item.THIRD_VIRTUE, 1 }, { xi.item.DEED_OF_SENSIBILITY, 1 }, { xi.item.HIGH_QUALITY_HPEMDE_ORGAN, 1 } }, 'Al\'Taieu (X 707, Z 22)', 'Prudence Rod, Prudence Torque', { 33, 'qm_jailer_of_prudence', { 706.881, -1.037, 22.059, 0.000 } }, 'Jailer_of_Prudence', 'hard' },
+        { 'Jailer of Love', 240, { { xi.item.FOURTH_VIRTUE, 1 }, { xi.item.FIFTH_VIRTUE, 1 }, { xi.item.SIXTH_VIRTUE, 1 } }, 'Al\'Taieu (X 432, Z -604)', 'Love Halberd, Love Torque', { 33, 'qm_jailer_of_love', { 431.522, -0.912, -603.503, 0.000 } }, 'Jailer_of_Love', 'more' },
     } },
     { title = 'Zeni NMs, tier 1', tag = 'TOAU', stock =
     {
@@ -70,18 +70,18 @@ return
     } },
     { title = 'Zeni NMs, the top', tag = 'TOAU', stock =
     {
-        { 'Tinnin', 90, { { xi.item.JUG_OF_MONKEY_WINE, 1, true } }, 'Wajaom Woodlands (X 276, Z -695)', 'Enkidu\'s Harness, Enkidu\'s Cap, Oracle\'s Cap, Shusui, Alkalurops, Hachiryu Sune-ate', { 51, 'qm4', { 276.116, -0.085, -694.632, 162.000 } }, 'Tinnin' },
-        { 'Sarameya', 90, { { xi.item.CHUNK_OF_BUFFALO_CORPSE, 1, true } }, 'Mount Zhayolm (X 323, Z -602)', 'Aurum Armet, Oracle\'s Cap, Oracle\'s Robe, Pachipachio, Foolkiller, Hachiryu Haidate', { 61, 'qm5', { 323.299, -13.999, -601.701, 159.000 } }, 'Sarameya' },
-        { 'Tyger', 90, { { xi.item.CHUNK_OF_SINGED_BUFFALO, 1, true } }, 'Caedarva Mire (X -756, Z 633)', 'Aurum Armet, Enkidu\'s Cap, Aurum Cuirass, Hachiryu Kote, Enforcer, Antares', { 79, 'qm4', { -756.499, -12.413, 632.740, 0.000 } }, 'Tyger' },
-        { 'Pandemonium Warden', 300, { { xi.item.PANDEMONIUM_KEY, 1, true } }, 'Aydeewa Subterrane (X 200, Z -140)', 'Hachiryu Haramaki, Nanatsusayanotachi, Shenlongs Baghnakhs, Dorje', { 68, 'qm2', { 200.000, 33.991, -140.000, 70.000 } }, 'Pandemonium_Lamp_Avatar' },
+        { 'Tinnin', 90, { { xi.item.JUG_OF_MONKEY_WINE, 1, true } }, 'Wajaom Woodlands (X 276, Z -695)', 'Enkidu\'s Harness, Enkidu\'s Cap, Oracle\'s Cap, Shusui, Alkalurops, Hachiryu Sune-ate', { 51, 'qm4', { 276.116, -0.085, -694.632, 162.000 } }, 'Tinnin', 'hard' },
+        { 'Sarameya', 90, { { xi.item.CHUNK_OF_BUFFALO_CORPSE, 1, true } }, 'Mount Zhayolm (X 323, Z -602)', 'Aurum Armet, Oracle\'s Cap, Oracle\'s Robe, Pachipachio, Foolkiller, Hachiryu Haidate', { 61, 'qm5', { 323.299, -13.999, -601.701, 159.000 } }, 'Sarameya', 'hard' },
+        { 'Tyger', 90, { { xi.item.CHUNK_OF_SINGED_BUFFALO, 1, true } }, 'Caedarva Mire (X -756, Z 633)', 'Aurum Armet, Enkidu\'s Cap, Aurum Cuirass, Hachiryu Kote, Enforcer, Antares', { 79, 'qm4', { -756.499, -12.413, 632.740, 0.000 } }, 'Tyger', 'hard' },
+        { 'Pandemonium Warden', 300, { { xi.item.PANDEMONIUM_KEY, 1, true } }, 'Aydeewa Subterrane (X 200, Z -140)', 'Hachiryu Haramaki, Nanatsusayanotachi, Shenlongs Baghnakhs, Dorje', { 68, 'qm2', { 200.000, 33.991, -140.000, 70.000 } }, 'Pandemonium_Lamp_Avatar', 'more' },
     } },
     { title = 'Crafted pops', tag = 'COP', stock =
     {
         { 'Goblin Wolfman', 10, { { xi.item.BOTTLE_OF_GOBLIN_DRINK, 1 } }, 'Oldton Movalpolos (X -18, Z -118)', 'Parade Gorget', { 11, 'Scrawled_Writing', { -17.522, 11.791, -118.417, 128.000 } }, 'Goblin_Wolfman' },
-        { 'Goblin Collector', 20, { { xi.item.PREMIUM_BAG, 1 } }, 'Newton Movalpolos (X 152, Z 102)', 'Barbarian Mittens', { 12, 'qm_collector', { 152.010, 19.507, 101.512, 0.000 } }, 'Goblin_Collector' },
+        { 'Goblin Collector', 20, { { xi.item.PREMIUM_BAG, 1 } }, 'Newton Movalpolos (X 152, Z 102)', 'Barbarian Mittens', { 12, 'qm_collector', { 152.010, 19.507, 101.512, 0.000 } }, 'Goblin_Collector', 'hard' },
         { 'Gration', 30, { { xi.item.PICAROONS_SHIELD, 1 } }, 'Misareaux Coast (X 114, Z 39)', 'Tatami Shield', { 25, 'qm_gration', { 113.563, -16.302, 38.912, 0.000 } }, 'Gration' },
-        { 'Shen', 45, { { xi.item.SHRIMP_LANTERN, 1 } }, 'Bibiki Bay (X -115, Z -725)', 'Reverend Mail', { 4, 'qm_shen', { -115.108, 0.300, -724.664, 0.000 } }, 'Shen' },
-        { 'Golden-Tongued Culberry', 45, { { xi.item.ODOROUS_KNIFE_P1, 1 } }, 'Pso\'Xja (X -270, Z 257)', 'Uggalepih Pendant', { 9, 'qm_culberry', { -270.063, 31.395, 256.812, 0.000 } }, 'Golden-Tongued_Culberry' },
+        { 'Shen', 45, { { xi.item.SHRIMP_LANTERN, 1 } }, 'Bibiki Bay (X -115, Z -725)', 'Reverend Mail', { 4, 'qm_shen', { -115.108, 0.300, -724.664, 0.000 } }, 'Shen', 'hard' },
+        { 'Golden-Tongued Culberry', 45, { { xi.item.ODOROUS_KNIFE_P1, 1 } }, 'Pso\'Xja (X -270, Z 257)', 'Uggalepih Pendant', { 9, 'qm_culberry', { -270.063, 31.395, 256.812, 0.000 } }, 'Golden-Tongued_Culberry', 'hard' },
         { 'Geush Urvan', 45, { { xi.item.HAUNTED_MULETA, 1 } }, 'Uleguerand Range (X 576, Z 125)', 'Toreador\'s Cape', { 5, 'qm_geush_urvan', { 575.768, -38.418, 124.751, 0.000 } }, 'Geush_Urvan' },
         { 'Kurrea', 60, { { xi.item.BOWL_OF_ADAMANTOISE_SOUP, 1 } }, 'Lufaise Meadows (X -249, Z 41)', 'Galliard Trousers', { 24, 'qm_kurrea', { -249.320, -16.189, 41.497, 0.000 } }, 'Kurrea' },
     } },
@@ -95,9 +95,9 @@ return
         { 'Tarasque', 15, { { xi.item.RATTLING_EGG, 1, true } }, 'Ifrit\'s Cauldron (X 126, Z 166)', 'Ascention', { 205, 'qm1', { 125.983, 18.000, 166.093, 0.000 } }, 'Tarasque' },
         { 'Alkyoneus', 15, { { xi.item.MOLDY_BUCKLER, 1, true } }, 'Upper Delkfutt\'s Tower (X -300, Z 20)', 'Mahogany Shield, Alkyoneus\'s Bracelets', { 158, 'qm1', { -300.000, -175.924, 20.000, 0.000 } }, 'Alkyoneus' },
         { 'Pallas', 15, { { xi.item.HOARY_BATTLE_HORN, 1, true } }, 'Upper Delkfutt\'s Tower (X -300, Z 20)', 'Mahogany Shield, Pallas\'s Bracelets', { 158, 'qm2', { -300.000, -159.924, 20.000, 0.000 } }, 'Pallas' },
-        { 'Bomb Queen', 20, { { 1186, 1 }, { 1187, 3 } }, 'Ifrit\'s Cauldron (X 19, Z -100)', 'Bomb Queen Ring, Bomb Arm, Avengers', { 205, 'qm2', { 19.395, 23.000, -99.967, 0.000 } }, 'Bomb_Queen' },
+        { 'Bomb Queen', 20, { { 1186, 1 }, { 1187, 3 } }, 'Ifrit\'s Cauldron (X 19, Z -100)', 'Bomb Queen Ring, Bomb Arm, Avengers', { 205, 'qm2', { 19.395, 23.000, -99.967, 0.000 } }, 'Bomb_Queen', 'hard' },
         { 'Sozu Rogberry', 30, { { xi.item.FLICKERING_LANTERN, 1, true } }, 'Temple of Uggalepih (X 221, Z 260)', 'Thief\'s Knife', { 159, 'qm_sozu_rogberry', { 220.570, -8.691, 259.923, 0.000 } }, 'Sozu_Rogberry' },
-        { 'Hakutaku', 45, { { xi.item.HAKUTAKU_EYE_CLUSTER, 1 } }, 'Den of Rancor (X 26, Z -310)', 'Optical Hat', { 160, 'qm_hakutaku', { 26.024, 23.037, -309.989, 0.000 } }, 'Hakutaku' },
+        { 'Hakutaku', 45, { { xi.item.HAKUTAKU_EYE_CLUSTER, 1 } }, 'Den of Rancor (X 26, Z -310)', 'Optical Hat', { 160, 'qm_hakutaku', { 26.024, 23.037, -309.989, 0.000 } }, 'Hakutaku', 'hard' },
     } },
     { title = 'More NMs', tag = 'COP', stock =
     {

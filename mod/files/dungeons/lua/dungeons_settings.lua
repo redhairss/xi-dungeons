@@ -11,5 +11,7 @@ return
     grip     = 1.2,    -- how far enemies prefer your tank (Paladin, Rune Fencer, Ninja or Warrior) over the others (0 = off)
     mythics  = true,   -- mythic weapons in the coin shop: true or false
     popPrice = 1.0,    -- the prices of the pop items, times this: 0.5 = half, 2 = double
+    travel   = true,   -- the guide can take you to a monster whose pop items you carry: true or false
+    travelPrice = 0.1, -- what that costs, as a share of the pop item's price: 0.1 = a tenth, 0 = free
     mythicPrice = 1500, -- coins for one of them (a clear pays 15, 30 or 50)
 }

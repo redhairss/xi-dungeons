@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.6.1 (29 December 2026)
+
+- **New: the coin shop says how many you need.** Next to its price a monster can say **(hard)** for 6, **(mages)** when weapons barely hurt it, or **(over 6)** when one party is probably not enough. No mark: 6 should do.
+- These are estimates from the monsters' health, defense, healing and helpers in the server's own files. They aren't from fights, so tell us when one is wrong.
+
+## 0.6.0 (29 December 2026)
+
+- **New: the Dungeon Guide can take you to the monster.** Carry its pop items, choose **Travel to a monster**, and for a tenth of the item's price (1 to 30 coins) you land a short walk from its ???. Your squad follows a few seconds later.
+- It only goes to areas you've been to before, so Sky and Sea still have to be opened the normal way. You pay when you leave, not before.
+- Other players in your party who stand at the guide with you are asked if they want to come. It's free for them.
+- When you arrive, the chat tells you which way the ??? is and how far, and warns you if other monsters may be close by.
+- **New: map squares.** The shop now says "Dragon's Aery, J-7" instead of numbers. `!dungeon where` tells you the same for everything you carry, wherever you are. No add-on needed.
+- The ??? of the Jailers of Fortitude and Faith and of Ix'aern moves. You get every square it can be at, and land near one of them.
+- New settings: `travel` (on or off) and `travelPrice` (0.1 = a tenth, 0 = free). Your settings file is kept, and without them it's on at a tenth.
+
 ## 0.5.3 (29 December 2026)
 
 - **Works on Forever v0.5.9**, next to v0.5.10. Nothing else changed.

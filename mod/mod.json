@@ -1,7 +1,7 @@
 {
   "id": "dungeons",
   "name": "Dungeons (In testing)",
-  "version": "0.5.3",
+  "version": "0.6.1",
   "author": "redhairss",
   "description": "In testing: five private dungeons for you and your squad, on Normal, Heroic or Mythic. Bosses pay Dungeon Coins for mythic weapons and pop items. Your reports set the difficulty.",
   "supports": [

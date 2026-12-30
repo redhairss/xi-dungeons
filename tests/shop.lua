@@ -38,13 +38,13 @@ local function count() local n = 0; for _, q in pairs(items) do n = n + q end re
 local first
 walk(open('Mythic weapons'), function(o) first = first or o[1]; local price = tonumber(o[1]:match(': (%d+)$')); vars[C] = price - 1; o[2](P); yes(); assert(vars[C] == price - 1); vars[C] = price + 3; o[2](P); yes(); assert(vars[C] == 3) end)
 assert(first:find('^PLD Burtgang') and count() == 20, 'mythics')
-local total = 0
+local total, marks = 0, {}
 for _, g in ipairs(D.popGroups()) do
     local at = 0
     local n = walk(open(g.title), function(o)
-        at = at + 1; local pop, price = g.stock[at], tonumber(o[1]:match(': (%d+)$')); items = {}; assert(#o[1] <= 40, o[1]); assert(o[1]:find(pop[1], 1, true))
+        at = at + 1; local pop, price = g.stock[at], tonumber(o[1]:match(': (%d+)')); marks[pop[8] or 'fine'] = (marks[pop[8] or 'fine'] or 0) + 1; assert(o[1]:find(D.crews[pop[8] or 'fine'][1], 1, true)); items = {}; assert(#o[1] <= 40, o[1]); assert(o[1]:find(pop[1], 1, true))
         local want = 0; for _, i in ipairs(pop[3]) do assert(type(i[1]) == 'number' and i[1] > 0, pop[1]); want = want + i[2] end
-        said = {}; vars[C] = price - 1; o[2](P); assert(said[1]:find('Gear: ', 1, true) and #said[1] < 230, #said[1] .. said[1]); yes(); assert(vars[C] == price - 1 and count() == 0, 'no coins')
+        said = {}; vars[C] = price - 1; o[2](P); assert(said[1]:find('Gear: ', 1, true) and #said[1] < 230 and said[2]:find('Our guess: ', 1, true) and said[2]:find(D.crews[pop[8] or 'fine'][2], 1, true), #said[1] .. said[1]); yes(); assert(vars[C] == price - 1 and count() == 0, 'no coins')
         vars[C] = price + 3; free = #pop[3] - 1; o[2](P); yes(); assert(vars[C] == price + 3 and count() == 0, 'no room'); free = 9
         fail = pop[3][#pop[3]][1]; o[2](P); yes(); fail = nil; assert(vars[C] == price + 3 and count() == 0, 'half a set')
         o[2](P); yes(); assert(vars[C] == 3 and count() == want, 'bought ' .. pop[1])
@@ -52,6 +52,7 @@ for _, g in ipairs(D.popGroups()) do
     end)
     assert(n == #g.stock); total = total + n; print(string.format('%-18s %d', g.title, n))
 end
+print('hard ' .. marks.hard, 'mages ' .. marks.mages, 'over 6 ' .. marks.more, 'fine ' .. marks.fine); assert(marks.more == 2 and marks.mages == 3 and marks.hard == 15)
 xi.settings.main.ENABLE_TOAU = 0; xi.settings.main.ENABLE_COP = 0; for _, g in ipairs(D.popGroups()) do assert(g.title == 'Land kings' or g.title == 'Sky' or g.title == 'Old world NMs', g.title) end
 D.settings.mythics = false; D.settings.popPrice = 0.5; D.shop(P); assert(menu.options[1][1] == 'Land kings' and D.popPrice(D.pops[1].stock[1]) == 38)
 xi.settings.main.LAND_KINGS_TIMED = 1; for _, g in ipairs(D.popGroups()) do assert(g.title ~= 'Land kings', 'timed kings') end; xi.settings.main.LAND_KINGS_TIMED = 0; assert(D.popGroups()[1].title == 'Land kings')

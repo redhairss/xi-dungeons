@@ -16,8 +16,8 @@ D.runs    = {} -- by number
 D.pending = {} -- by player id: the run that is being made for them
 D.fallen  = {}
 
-D.settings = { minLevel = 70, health = 1, damage = 1, payTimes = 1, tankHelp = 25, grip = 1.2, allTiers = false, crystals = true, mythics = true, mythicPrice = 1500, popPrice = 1 }
-D.VERSION  = '0.5.3'
+D.settings = { minLevel = 70, health = 1, damage = 1, payTimes = 1, tankHelp = 25, grip = 1.2, allTiers = false, crystals = true, mythics = true, mythicPrice = 1500, popPrice = 1, travel = true, travelPrice = 0.1 }
+D.VERSION  = '0.6.1'
 D.standard = {}
 for key, value in pairs(D.settings) do
     D.standard[key] = value -- (a report says what somebody changed)
@@ -113,6 +113,17 @@ do
         D.pops = list
     else
         print('[dungeons] no pop items in the shop: ' .. tostring(list))
+    end
+end
+
+-- where their ??? are: the square on the map, and a quiet place near it (dungeons_spots.lua)
+D.spots = {}
+do
+    local fine, list = pcall(dofile, 'modules/dungeons/lua/dungeons_spots.lua')
+    if fine and type(list) == 'table' then
+        D.spots = list
+    else
+        print('[dungeons] no map squares and no travel in the shop: ' .. tostring(list))
     end
 end
 
@@ -2005,19 +2016,287 @@ D.buyPop = function(player, pop)
     end
 
     player:setCharVar(COINS, coins - price)
-    say(player, 'Here is what %s wants! Trade %s to the ??? in %s. You have %d coins left.', pop[1], (#pop[3] > 1 or pop[3][1][2] > 1) and 'all of it' or 'it',
-        pop[4], coins - price)
+    say(player, 'Here is what %s wants! You have %d coins left.', pop[1], coins - price)
+    D.tellWhere(player, pop)
     return true
 end
+
+-----------------------------------
+-- The way to a monster
+-----------------------------------
+local function spotsOf(pop)
+    return D.spots[string.format('%d:%s', pop[6][1], pop[6][2])] or {}
+end
+
+local function areaOf(pop)
+    return (string.gsub(string.gsub(pop[4], ' %(X .*$', ''), ', one of .*$', ''))
+end
+
+-- "Dragon's Aery, J-7", with every square for a ??? that moves
+D.whereIs = function(pop)
+    local squares, map = {}, nil
+    for _, spot in ipairs(spotsOf(pop)) do
+        if spot[1] then
+            squares[#squares + 1] = spot[1]
+            map = spot[2]
+        end
+    end
+
+    if #squares == 0 then
+        return pop[4] -- (a room no map shows: its place in numbers)
+    end
+
+    return string.format('%s, %s%s', areaOf(pop), table.concat(squares, #squares > 2 and ', ' or ' or '), map and ' on map ' .. map or '')
+end
+
+D.tellWhere = function(player, pop)
+    say(player, 'Trade %s to the ??? in %s.%s', (#pop[3] > 1 or pop[3][1][2] > 1) and 'all of it at once' or 'it', D.whereIs(pop),
+        #spotsOf(pop) > 1 and ' It moves between those places.' or '')
+end
+
+D.travelPrice = function(pop)
+    local share = D.settings.travelPrice
+    return share <= 0 and 0 or math.max(1, math.floor(D.popPrice(pop) * share + 0.5))
+end
+
+-- the monsters whose items the player carries, all of them
+D.carried = function(player)
+    local list = {}
+    for _, group in ipairs(D.popGroups()) do
+        for _, pop in ipairs(group.stock) do
+            local all = true
+            for _, item in ipairs(pop[3]) do
+                all = all and player:hasItem(item[1], 0) and player:getItemCount(item[1]) >= item[2] -- (0: the inventory, to trade from)
+            end
+
+            if all then
+                list[#list + 1] = pop
+            end
+        end
+    end
+
+    return list
+end
+
+-- Near the guide only: the shop also opens with a command, and that must not be a way out of anywhere.
+D.guide = { x = -4, y = 3, z = -9 }
+local function atGuide(player)
+    return player:getZoneID() == xi.zone.RULUDE_GARDENS and flat(player:getPos(), D.guide) <= 15
+end
+
+local function landing(pop)
+    local spot = spotsOf(pop)[1]
+    return spot and spot[3], spot
+end
+
+-- why this player can't be taken there now; nil: they can
+D.noTravel = function(player, pop)
+    if not D.settings.travel or not landing(pop) then
+        return 'I can\'t take you there'
+    elseif not atGuide(player) then
+        return 'talk to the Dungeon Guide in Ru\'Lude Gardens for that'
+    elseif player:isDead() then
+        return 'you are knocked out'
+    elseif player:isEngaged() or player:hasEnmity() then
+        return 'you are in a fight'
+    elseif player:getInstance() or player:getBattlefield() or D.pending[player:getID()] then
+        return 'you are on your way into a battle'
+    elseif not player:hasVisitedZone(pop[6][1]) then
+        return string.format('you have never been to %s. Find your own way there once, then I can take you', areaOf(pop))
+    end
+end
+
+D.going    = {} -- by player id: on their way since
+D.arriving = {} -- by player id: the monster they were taken to
+
+-- off they go, with the warp's light; coins are taken as they leave, so nothing is lost if they don't
+local function depart(player, pop, price)
+    local id = player:getID()
+    if now() - (D.going[id] or 0) < 10 then
+        return false
+    end
+
+    D.going[id] = now()
+    player:setFreezeFlag(true)
+    player:injectActionPacket(id, 4, 261, 0, 0, 0, 0, 0)
+    player:timer(2500, function(p)
+        p:setFreezeFlag(false)
+        p:timer(800, function(q)
+            D.going[id] = nil
+            local why = D.noTravel(q, pop)
+            local coins = q:getCharVar(COINS)
+            if why or coins < price then
+                say(q, 'You stay here: %s.', why or 'you don\'t have the coins any more')
+                return
+            end
+
+            if price > 0 then
+                q:setCharVar(COINS, coins - price)
+            end
+
+            local at = landing(pop)
+            D.arriving[id] = pop
+            q:setPos(at[1], at[2], at[3], at[4], pop[6][1])
+        end)
+    end)
+    return true
+end
+
+-- the other players of the party who stand here too may come along, for free
+local function askParty(player, pop)
+    for _, member in ipairs(companyOf(player)) do
+        if member:getID() ~= player:getID() and isHuman(member) and atGuide(member) then
+            local why = D.noTravel(member, pop)
+            if why then
+                say(member, '%s goes to %s. You can\'t come along: %s.', player:getName(), areaOf(pop), why)
+            else
+                local asked = now()
+                show(member, { title = string.format('Go with %s to %s?', player:getName(), areaOf(pop)), options =
+                {
+                    { 'Yes', function(p)
+                        if now() - asked > 60 then
+                            say(p, 'That was too long ago.')
+                            return
+                        end
+
+                        local no = D.noTravel(p, pop)
+                        if no then
+                            say(p, 'You can\'t go there: %s.', no)
+                        else
+                            depart(p, pop, 0)
+                        end
+                    end },
+                    { 'No', nothing },
+                } })
+            end
+        end
+    end
+end
+
+D.travel = function(player, pop)
+    local why, price = D.noTravel(player, pop), D.travelPrice(pop)
+    local has = false
+    for _, mine in ipairs(D.carried(player)) do
+        has = has or mine == pop
+    end
+
+    if not why and not has then
+        why = string.format('you don\'t carry what %s wants', pop[1])
+    end
+
+    if not why and player:getCharVar(COINS) < price then
+        why = string.format('that takes %d coins, and you have %d', price, player:getCharVar(COINS))
+    end
+
+    if why then
+        say(player, 'Not now: %s.', why)
+        return false
+    end
+
+    if not depart(player, pop, price) then
+        return false
+    end
+
+    askParty(player, pop)
+    return true
+end
+
+-- where the ??? is from where they stand
+D.arrived = function(player)
+    local pop = D.arriving[player:getID()]
+    if not pop then
+        return
+    end
+
+    D.arriving[player:getID()] = nil
+    if player:getZoneID() ~= pop[6][1] then
+        return
+    end
+
+    local at, spot = landing(pop)
+    if #spotsOf(pop) > 1 then
+        say(player, '%s: the ??? moves. Look in %s.', pop[1], D.whereIs(pop))
+    else
+        local to  = pop[6][3]
+        local dx, dy = to[1] - at[1], to[3] - at[3]
+        local way = ({ 'east', 'north-east', 'north', 'north-west', 'west', 'south-west', 'south', 'south-east' })[math.floor(math.atan2(dy, dx) / (math.pi / 4) + 0.5) % 8 + 1]
+        say(player, 'The ??? for %s is about %d yalms %s of here%s.', pop[1], math.floor(math.sqrt(dx * dx + dy * dy) + 0.5), way, spot[1] and ', at ' .. spot[1] or '')
+    end
+
+    if spot[4] then
+        say(player, 'Careful: monsters may be close by.')
+    end
+end
+
+local function askTravel(player, pop)
+    local price = D.travelPrice(pop)
+    show(player, { title = string.format('Go to %s?', pop[1]), options =
+    {
+        { price > 0 and string.format('Take me there: %d coin%s', price, price == 1 and '' or 's') or 'Take me there', function(p) D.travel(p, pop) end },
+        { 'Where is it?', function(p) D.tellWhere(p, pop) end },
+        { 'Not now', nothing },
+    } })
+end
+
+D.travelList = function(player)
+    local list = {}
+    for _, pop in ipairs(D.carried(player)) do
+        list[#list + 1] = { string.format('%s: %d', pop[1], D.travelPrice(pop)), function(p)
+            local why = D.noTravel(p, pop)
+            if why then
+                D.tellWhere(p, pop)
+                say(p, 'I can\'t take you: %s.', why)
+            else
+                askTravel(p, pop)
+            end
+        end }
+    end
+
+    if #list == 0 then
+        say(player, 'Buy or bring what a monster wants first, all of it, in your inventory. Then I can take you to its ???.')
+        return
+    end
+
+    pages(player, string.format('You have %d coins', player:getCharVar(COINS)), list, 1, 'Not now')
+end
+
+-- !dungeon where: the same in words, from anywhere
+D.where = function(player)
+    local list = D.carried(player)
+    for n = 1, math.min(#list, 8) do
+        say(player, '%s: %s.', list[n][1], D.whereIs(list[n]))
+    end
+
+    if #list == 0 then
+        say(player, 'You carry nothing a monster of the coin shop wants.')
+    elseif #list > 8 then
+        say(player, 'And %d more.', #list - 8)
+    end
+end
+
+-- how many it takes: { behind its price in the list, said when you pick it }. An estimate from the server's own numbers
+D.crews =
+{
+    hard  = { ' (hard)', 'With 6 it should be hard, so bring a good squad.' },
+    mages = { ' (mages)', '6 should be enough, but bring mages: weapons barely hurt it.' },
+    more  = { ' (over 6)', 'Bring more than 6: it is probably too much for one party.' },
+    fine  = { '', '6 should be enough.' },
+}
+local function crewOf(pop) return D.crews[pop[8] or 'fine'] or D.crews.fine end
 
 local popList
 popList = function(player, group)
     local list = {}
     for _, pop in ipairs(group.stock) do
-        list[#list + 1] = { string.format('%s: %d', pop[1], D.popPrice(pop)), function(p)
-            say(p, '%s, in %s. Gear: %s.', pop[1], pop[4], pop[5])
+        list[#list + 1] = { string.format('%s: %d%s', pop[1], D.popPrice(pop), crewOf(pop)[1]), function(p)
+            say(p, '%s, in %s. Gear: %s.', pop[1], D.whereIs(pop), pop[5])
+            say(p, 'Our guess: %s', crewOf(pop)[2])
             show(p, { title = string.format('%s for %d coins?', pop[1], D.popPrice(pop)),
-                options = { { 'Yes', function(buyer) D.buyPop(buyer, pop) end }, { 'No', function(q) popList(q, group) end } } })
+                options = { { 'Yes', function(buyer)
+                    if D.buyPop(buyer, pop) and not D.noTravel(buyer, pop) then
+                        askTravel(buyer, pop)
+                    end
+                end }, { 'No', function(q) popList(q, group) end } } })
         end }
     end
 
@@ -2073,18 +2352,20 @@ D.menu = function(player)
         return
     end
 
-    show(player, { title = 'Dungeons', options =
+    local options =
     {
         { 'Enter a dungeon', function(p) D.list(p) end },
         { 'Spend coins', function(p) D.shop(p) end },
-        { 'Not now', nothing },
-    } })
+        D.settings.travel and { 'Travel to a monster', function(p) D.travelList(p) end } or nil,
+    }
+    options[#options + 1] = { 'Not now', nothing }
+    show(player, { title = 'Dungeons', options = options })
 end
 
 xi.module.registerCommand('dungeon', {
     cmdprops  = { permission = 0, parameters = 's' },
     onTrigger = function(player, word)
-        local act = ({ leave = D.leave, next = D.next, shop = D.shop, report = D.saveReport, coins = function(p) say(p, 'You have %d dungeon coins.', p:getCharVar(COINS)) end })[string.lower(tostring(word or ''))]
+        local act = ({ leave = D.leave, next = D.next, shop = D.shop, where = D.where, report = D.saveReport, coins = function(p) say(p, 'You have %d dungeon coins.', p:getCharVar(COINS)) end })[string.lower(tostring(word or ''))]
         local ok, err = pcall(act or D.menu, player)
         if not ok then
             print('[dungeons] command failed: ' .. tostring(err))
@@ -2177,6 +2458,7 @@ m:addOverride('xi.zones.RuLude_Gardens.Zone.onInitialize', function(zone)
 
     local ok, err = pcall(function()
         local at = zone:findClosestNavPoint({ x = -4, y = 3, z = -9 }) or { x = -4, y = 3, z = -9 }
+        D.guide = at
         zone:insertDynamicEntity({
             objtype    = xi.objType.NPC,
             name       = 'DungeonGuide',
@@ -2200,6 +2482,10 @@ end)
 m:addOverride('xi.player.onGameIn', function(player, firstLogin, zoning)
     D.hookAreas()
     super(player, firstLogin, zoning)
+
+    if D.arriving[player:getID()] then
+        player:timer(4000, function(p) D.arrived(p) end) -- (once they can read it)
+    end
 
     if not isHuman(player) or player:getCharVar(BACK.ZONE) == 0 then
         return

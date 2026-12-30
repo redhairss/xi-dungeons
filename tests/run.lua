@@ -1,6 +1,6 @@
 -- luajit tests/run.lua SERVER : all the offline tests
 local bad = 0
-for _, name in ipairs({ 'shop', 'tiers', 'behind' }) do
+for _, name in ipairs({ 'shop', 'travel', 'tiers', 'behind' }) do
     local ok = os.execute(string.format('luajit tests/%s.lua "%s" > /dev/null', name, arg[1])) -- (a number or true, by version of Lua)
     if ok ~= 0 and ok ~= true then bad = bad + 1; print('FAILED: ' .. name) end
 end

@@ -2,7 +2,7 @@
 
 Five private dungeons for you and your squad, in places nothing else in the game uses. Each run is your own copy, with four groups of enemies and three bosses. Three difficulties, and coins that buy pop items and mythic weapons.
 
-> Version 0.5.3, tested on XI: Forever Offline v0.5.9, v0.5.10. Played live by one player with one squad at level 75, on 0.4.1 and 0.5.0. The changes in 0.5.1 are only tested with bots.
+> Version 0.6.1, tested on XI: Forever Offline v0.5.9, v0.5.10. Played live by one player with one squad at level 75, on 0.4.1 and 0.5.0. The changes in 0.5.1 are only tested with bots. The trips to the monsters, new in 0.6.0, too.
 
 **This is a public test, and the players decide where it goes.** The difficulties are a first try, balanced around a single squad. Your reports set the numbers, for these five dungeons and for the ones that come after them. How much more gets made depends on whether people play it. See **Help shape it** below. Back up your world before you turn it on.
 
@@ -62,7 +62,12 @@ With the Mistglass add-on (0.31.0 or newer) these show as banners, and so does t
 A full clear pays **15, 30 or 50 coins** by difficulty. Each boss pays its part right away, so a lost run isn't for nothing. Spend them with the Dungeon Guide or `!dungeon shop`:
 
 - **Pop items**: what you trade to a ??? to make a notorious monster appear, always as a complete set. More than 70 monsters: the land kings, Sky, Sea, the Zeni notorious monsters up to Pandemonium Warden, the ones with crafted items and more. 5 to 300 coins. Before you buy, the chat tells you where it is and what gear it can drop.
+- **A trip to the monster**: carry its pop items and choose **Travel to a monster** at the guide. It costs a tenth of the item's price and takes you close to the ???, with your squad following a few seconds later. Only to areas you've been to before. Party members standing at the guide can come along for free.
 - The level 75 **mythic weapons**, for 1,500 each.
+
+Rather walk? The shop tells you the area and the map square, and `!dungeon where` repeats it for everything you carry.
+
+Some prices have a mark: **(hard)** for a party of 6, **(mages)** when weapons barely hurt it, **(over 6)** when one party is probably not enough. These are estimates.
 
 Monsters of an expansion that is switched off on your server aren't sold. With the Wayfarer add-on (1.9.0 or newer), the HUNTS tab leads you to each of these spots.
 
@@ -106,7 +111,7 @@ Playing with any mod on takes the shield off hardcore characters. That's the lau
 
 ## Settings
 
-`server/modules/dungeons/lua/dungeons_settings.lua`: lowest level, enemy health, enemy damage, coins, all difficulties open from the start, the crystals on or off, how firmly enemies stay on the tank, the price of the pop items, and mythic weapons on or off with their price. Updates keep this file.
+`server/modules/dungeons/lua/dungeons_settings.lua`: lowest level, enemy health, enemy damage, coins, all difficulties open from the start, the crystals on or off, how firmly enemies stay on the tank, the price of the pop items, travel to the monsters and what it costs, and mythic weapons on or off with their price. Updates keep this file.
 
 ## Known limits
 
