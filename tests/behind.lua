@@ -10,7 +10,7 @@ local old = require; require = function(n) local ok, r = pcall(old, n); return o
 xi.pankration = {}; xi.msg = { channel = { SYSTEM_3 = 121, NS_LINKSHELL = 27 } }; xi.dungeons = {}; GetSystemTime = os.time
 xi.settings = { main = { ENABLE_ROTZ = 1, ENABLE_COP = 1, ENABLE_TOAU = 1, ENABLE_WOTG = 0 } }
 local real = dofile; dofile = function(f) return real((f:gsub('^modules/dungeons/', 'mod/files/dungeons/'))) end
-dofile('mod/files/dungeons/lua/dungeons.lua'); for _, k in ipairs({ 'deepvein', 'fangpit', 'emberforge', 'drownedreef', 'clockwork' }) do dofile('mod/files/dungeons/lua/dungeons_' .. k .. '.lua') end
+dofile('mod/files/dungeons/lua/dungeons.lua'); for _, k in ipairs({ 'deepvein', 'fangpit', 'emberforge', 'drownedreef', 'clockwork', 'rimehollow', 'whispermaze', 'menagerie' }) do dofile('mod/files/dungeons/lua/dungeons_' .. k .. '.lua') end
 local t = 1000; GetSystemTime = function() return t end; os.time = function() return t end
 local function who(id, x, human, up, fighting) local p = { x = x, y = 0, z = 0 }; return setmetatable({ getID = function() return id end, getName = function() return 'M' .. id end, getPos = function() return p end, isAlive = function() return up end, isEngaged = function() return fighting end, getRotPos = function() return 0 end, setPos = function(_, a) p.x = a; p.moved = true end, isBot = function() return not human end, moved = function() return p.moved end }, { __index = function() return function() return false end end }) end
 local src = io.open('mod/files/dungeons/lua/dungeons.lua'):read('*a')

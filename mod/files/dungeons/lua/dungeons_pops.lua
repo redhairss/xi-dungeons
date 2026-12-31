@@ -5,7 +5,7 @@ return
 {
     { title = 'Land kings', tag = 'ROTZ', stock =
     {
-        { 'Fafnir', 75, { { xi.item.JUG_OF_HONEY_WINE, 1, true } }, 'Dragon\'s Aery (X 82, Z 42)', 'Andvaranauts, Aegishjalmr, Balmung, Hrotti, Ridill, abjurations', { 154, 'qm_fafnir', { 82.326, 6.870, 42.042, 0.000 } }, 'Fafnir', 'hard' },
+        { 'Fafnir', 75, { { xi.item.JUG_OF_HONEY_WINE, 1, true } }, 'Dragon\'s Aery (X 82, Z 42)', 'Aegishjalmr, Balmung, Hrotti, Andvaranauts, Ridill, abjurations', { 154, 'qm_fafnir', { 82.326, 6.870, 42.042, 0.000 } }, 'Fafnir', 'hard' },
         { 'Nidhogg', 60, { { xi.item.CUP_OF_SWEET_TEA, 1, true } }, 'Dragon\'s Aery (X 82, Z 42)', 'abjurations', { 154, 'qm_fafnir', { 82.326, 6.870, 42.042, 0.000 } }, 'Nidhogg', 'hard' },
         { 'Adamantoise', 45, { { xi.item.CLUMP_OF_BLUE_PONDWEED, 1, true } }, 'Valley of Sorrows (X 1, Z -36)', 'Sipar, Heavy Cuirass', { 128, 'qm_adamantoise', { 0.895, 0.019, -35.588, 0.000 } }, 'Adamantoise', 'mages' },
         { 'Aspidochelone', 90, { { xi.item.CLUMP_OF_RED_PONDWEED, 1, true } }, 'Valley of Sorrows (X 1, Z -36)', 'Sipar, Heavy Cuirass, abjurations', { 128, 'qm_adamantoise', { 0.895, 0.019, -35.588, 0.000 } }, 'Aspidochelone', 'mages' },

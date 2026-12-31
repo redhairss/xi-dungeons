@@ -10,7 +10,7 @@ local old = require; require = function(n) local ok, r = pcall(old, n); return o
 xi.pankration = {}; xi.msg = { channel = { SYSTEM_3 = 121, NS_LINKSHELL = 27 } }; xi.dungeons = {}; GetSystemTime = os.time
 xi.settings = { main = { ENABLE_ROTZ = 1, ENABLE_COP = 1, ENABLE_TOAU = 1, ENABLE_WOTG = 0 } }
 local real = dofile; dofile = function(f) return real((f:gsub('^modules/dungeons/', 'mod/files/dungeons/'))) end
-dofile('mod/files/dungeons/lua/dungeons.lua'); for _, k in ipairs({ 'deepvein', 'fangpit', 'emberforge', 'drownedreef', 'clockwork' }) do dofile('mod/files/dungeons/lua/dungeons_' .. k .. '.lua') end
+dofile('mod/files/dungeons/lua/dungeons.lua'); for _, k in ipairs({ 'deepvein', 'fangpit', 'emberforge', 'drownedreef', 'clockwork', 'rimehollow', 'whispermaze', 'menagerie' }) do dofile('mod/files/dungeons/lua/dungeons_' .. k .. '.lua') end
 local D = xi.dungeons
 local vars, items, menu, said = {}, {}, nil, {}
 local P = setmetatable({ getCharVar = function(_, k) return vars[k] or 0 end, setCharVar = function(_, k, v) vars[k] = v end, getMainJob = function() return 7 end, getName = function() return 'P' end,

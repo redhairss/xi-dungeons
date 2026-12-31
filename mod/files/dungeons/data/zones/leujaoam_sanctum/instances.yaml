@@ -1,0 +1,12 @@
+# Dungeons: a private copy with none of its own enemies in it, only the doors on our route.
+instances:
+
+  forever_rimehollow:
+    entrance:   caedarva_mire
+    time_limit: 60
+    start:      [-159.900, -4.200, 40.900, 1]
+    npcs:
+      - _1xg
+      - _1xj
+      - _1xk
+      - _1xs

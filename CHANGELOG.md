@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0 (30 December 2026)
+
+- **Three new dungeons**, which makes eight:
+  - **The Rimehollow** (Leujaoam Sanctum): demons that froze under the ice, and the marquis who led them.
+  - **The Whispering Maze** (Periqia): imps, Qutrub and the Soulflayer that reads your mind.
+  - **The Sealed Menagerie** (Arrapago Remnants): escaped test beasts of the old alchemists, and their chimera.
+- Each has four groups, two smaller bosses and a last boss, on Normal, Heroic and Mythic, like the others.
+- Two bosses in the Menagerie only use some of their kind's special moves. The rest hit a whole squad of six too hard.
+- The last bosses of the Rimehollow and the Menagerie have a little less health and hit softer on Mythic. Test squads of six kept losing to them.
+
 ## 0.6.1 (29 December 2026)
 
 - **New: the coin shop says how many you need.** Next to its price a monster can say **(hard)** for 6, **(mages)** when weapons barely hurt it, or **(over 6)** when one party is probably not enough. No mark: 6 should do.

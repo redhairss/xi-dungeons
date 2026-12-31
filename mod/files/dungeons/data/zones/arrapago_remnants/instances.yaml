@@ -1,0 +1,9 @@
+# Dungeons: a private copy with none of its own enemies in it, only the doors on our route.
+instances:
+
+  forever_menagerie:
+    entrance:   alzadaal_undersea_ruins
+    time_limit: 60
+    start:      [338.700, -0.300, -248.100, 64]
+    npcs:
+      - _220

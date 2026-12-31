@@ -1,0 +1,10 @@
+# Dungeons: a private copy with none of its own enemies in it, only the doors on our route.
+instances:
+
+  forever_whispermaze:
+    entrance:   caedarva_mire
+    time_limit: 60
+    start:      [130.900, -16.600, -304.800, 146]
+    npcs:
+      - _1ks
+      - _1kr

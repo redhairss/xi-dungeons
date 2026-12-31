@@ -10,7 +10,7 @@ local old = require; require = function(n) local ok, r = pcall(old, n); return o
 xi.pankration = {}; xi.msg = { channel = { SYSTEM_3 = 121, NS_LINKSHELL = 27 } }; xi.dungeons = {}; GetSystemTime = os.time
 xi.settings = { main = { ENABLE_ROTZ = 1, ENABLE_COP = 1, ENABLE_TOAU = 1, ENABLE_WOTG = 0 } }
 local real = dofile; dofile = function(f) return real((f:gsub('^modules/dungeons/', 'mod/files/dungeons/'))) end
-dofile('mod/files/dungeons/lua/dungeons.lua'); for _, k in ipairs({ 'deepvein', 'fangpit', 'emberforge', 'drownedreef', 'clockwork' }) do dofile('mod/files/dungeons/lua/dungeons_' .. k .. '.lua') end
+dofile('mod/files/dungeons/lua/dungeons.lua'); for _, k in ipairs({ 'deepvein', 'fangpit', 'emberforge', 'drownedreef', 'clockwork', 'rimehollow', 'whispermaze', 'menagerie' }) do dofile('mod/files/dungeons/lua/dungeons_' .. k .. '.lua') end
 local D = xi.dungeons
 
 local tiers = D.tiers
@@ -41,7 +41,18 @@ for key, place in pairs(D.places) do
         run.tier = tiers[1]; for _, k in ipairs(D.crowd(run, step)) do assert(not k.chief, 'Normal stays as it is') end
     end
 end
-assert(bosses == 15); print('bosses', bosses, 'crystals in all', marks)
+-- a boss's own numbers count on Mythic only
+local own = 0
+for key, place in pairs(D.places) do for _, step in ipairs(place.steps) do for _, kind in ipairs(step.mobs) do if kind.mythic then
+    own = own + 1; local plain = {}; for k, v in pairs(kind) do plain[k] = v end; plain.mythic = nil
+    for n, tier in ipairs(tiers) do
+        local run = { count = 6, level = 75, healer = true, tier = tier }; local _, h, d = D.strength(run, kind, 'boss'); local _, h2, d2 = D.strength(run, plain, 'boss')
+        local a, b = n == 3 and kind.mythic[1] or 1, n == 3 and kind.mythic[2] or 1; assert(math.abs(h - h2 * a) <= 1 and math.abs(d - d2 * b) <= 1, kind.name .. ' ' .. tier.name)
+        if n == 3 then print(kind.name, 'Mythic', h, d) end
+    end
+end end end end
+assert(own == 2)
+assert(bosses == 24); print('bosses', bosses, 'crystals in all', marks)
 -- the menus: what is locked, what opens
 local vars, menu, said, began = {}, nil, {}, nil
 local P = setmetatable({ getCharVar = function(_, k) return vars[k] or 0 end, printToPlayer = function(_, x) said[#said + 1] = x end, customMenu = function(_, x) menu = x end, timer = function(p, _, f) f(p) end, getID = function() return 1 end, getMainLvl = function() return 75 end }, { __index = function() return function() return false end end })

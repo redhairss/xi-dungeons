@@ -1,10 +1,10 @@
 # Dungeons for XI: Forever Offline (public test)
 
-Five private dungeons for you and your squad, in places nothing else in the game uses. Each run is your own copy, with four groups of enemies and three bosses. Three difficulties, and coins that buy pop items and mythic weapons.
+Eight private dungeons for you and your squad, in places nothing else in the game uses. Each run is your own copy, with four groups of enemies and three bosses. Three difficulties, and coins that buy pop items and mythic weapons.
 
-> Version 0.6.1, tested on XI: Forever Offline v0.5.9, v0.5.10. Played live by one player with one squad at level 75, on 0.4.1 and 0.5.0. The changes in 0.5.1 are only tested with bots. The trips to the monsters, new in 0.6.0, too.
+> Version 0.7.0, tested on XI: Forever Offline v0.5.9, v0.5.10. Played live by one player with one squad at level 75. New in 0.7.0: the Rimehollow and the Whispering Maze were cleared live on Normal, the Sealed Menagerie was played live up to its first boss. Everything else in the three new dungeons, Heroic and Mythic too, is only tested with bots.
 
-**This is a public test, and the players decide where it goes.** The difficulties are a first try, balanced around a single squad. Your reports set the numbers, for these five dungeons and for the ones that come after them. How much more gets made depends on whether people play it. See **Help shape it** below. Back up your world before you turn it on.
+**This is a public test, and the players decide where it goes.** The difficulties are a first try, balanced around a single squad. Your reports set the numbers, for these eight dungeons and for the ones that come after them. How much more gets made depends on whether people play it. See **Help shape it** below. Back up your world before you turn it on.
 
 ## How it works
 
@@ -43,6 +43,9 @@ Enemies also have more health and hit harder with each step.
 | The Emberforge | Lebros Cavern | troll smiths and a burning moth |
 | The Drowned Reef | Ilrusi Atoll | a drowned pirate crew and the witch who woke it |
 | The Clockwork Vault | Zhayolm Remnants | ancient machines |
+| The Rimehollow | Leujaoam Sanctum | demons that froze under the ice, and the marquis who led them |
+| The Whispering Maze | Periqia | imps, Qutrub and the Soulflayer that reads your mind |
+| The Sealed Menagerie | Arrapago Remnants | escaped test beasts of the old alchemists, and their chimera |
 
 Each has four groups of enemies, two smaller bosses and a last boss.
 

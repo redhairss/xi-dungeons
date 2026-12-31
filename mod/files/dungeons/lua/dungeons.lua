@@ -17,7 +17,7 @@ D.pending = {} -- by player id: the run that is being made for them
 D.fallen  = {}
 
 D.settings = { minLevel = 70, health = 1, damage = 1, payTimes = 1, tankHelp = 25, grip = 1.2, allTiers = false, crystals = true, mythics = true, mythicPrice = 1500, popPrice = 1, travel = true, travelPrice = 0.1 }
-D.VERSION  = '0.6.1'
+D.VERSION  = '0.7.0'
 D.standard = {}
 for key, value in pairs(D.settings) do
     D.standard[key] = value -- (a report says what somebody changed)
@@ -348,6 +348,10 @@ D.strength = function(run, kind, tier)
     end
 
     health, damage = health * run.tier.health, damage * run.tier.damage
+    if kind.mythic and run.tier == D.tiers[#D.tiers] then -- (a boss with numbers of its own on the hardest: mythic = { health, damage }, times the rest)
+        health, damage = health * kind.mythic[1], damage * kind.mythic[2]
+    end
+
     health = health * D.settings.health * share(D.healthFor, count) * byLvl
     damage = damage * D.settings.damage * share(D.damageFor, count) * (run.healer and 1 or 0.8)
 
@@ -444,6 +448,9 @@ local function makeFoe(run, kind, tier, spot, level, health, damage)
         minLevel              = level,
         maxLevel              = level,
         releaseIdOnDisappear  = true,
+        onMobMobskillChoose   = kind.moves and function()
+            return kind.moves[math.random(1, #kind.moves)]
+        end or nil,
         specialSpawnAnimation = false,
     })
     if not mob then
