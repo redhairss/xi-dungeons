@@ -106,9 +106,22 @@ xi.dungeons.places.rimehollow =
             {
                 {
                     name = 'Marquis Velthaur', from = 'Marquis_Allocen', zone = 161, x = -8.1, y = -4.2, z = 286.0, size = 3,
-                    hp = 23000, damage = 115, levels = 2, mythic = { 0.85, 0.75 }, tricks = { { 'ward', 85 }, { 'charge', 70 }, { 'helpers', 55 }, { 'prayer', 40 }, { 'rage', 25 } },
-                    helper = { name = 'Velthaur Herald', from = 'Demon_Pawn', zone = 112 },
-                    intro = 'He turns magic aside, calls heralds, and prays to the ice to heal him. Use weapons against his ward, and stop the prayer.',
+                    hp = 23000, damage = 115, levels = 2, mythic = { 0.85, 0.75 }, tricks = { { 'ward', 85 }, { 'freeze', 70 }, { 'form', 50 }, { 'freeze', 35 }, { 'prayer', 20 } },
+                    helper = { name = 'Velthaur Herald', from = 'Demon_Pawn', zone = 112, regain = 200, damage = 0.7 },
+                    moves = { xi.mobSkill.SOUL_DRAIN, xi.mobSkill.HECATOMB_WAVE, xi.mobSkill.DEMONIC_HOWL },
+                    form = { model = 2221, text = 'The ice falls away: red skin, and a scythe in his hands. He hits harder and faster now!',
+                        moves = { xi.mobSkill.SOUL_DRAIN, xi.mobSkill.HECATOMB_WAVE, xi.mobSkill.DEMONIC_HOWL, xi.mobSkill.QUADRASTRIKE_1150 } },
+                    lines =
+                    {
+                        start  = 'A thousand winters I slept. You will not last one.',
+                        freeze = 'Stay. Become part of my hall.',
+                        form   = 'Enough! Heralds, to me!',
+                        risen  = 'Now you see what they were so afraid of.',
+                        low    = 'The ice... it is melting...',
+                        fall   = 'Cold... at last...',
+                        win    = 'Another statue for my hall.',
+                    },
+                    intro = 'He freezes one of you: break the ice. At half health he takes another form, and at the end he prays. Use weapons against his ward.',
                 },
             },
         },

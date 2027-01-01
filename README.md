@@ -2,7 +2,7 @@
 
 Eight private dungeons for you and your squad, in places nothing else in the game uses. Each run is your own copy, with four groups of enemies and three bosses. Three difficulties, and coins that buy pop items and mythic weapons.
 
-> Version 0.7.0, tested on XI: Forever Offline v0.5.9, v0.5.10. Played live by one player with one squad at level 75. New in 0.7.0: the Rimehollow and the Whispering Maze were cleared live on Normal, the Sealed Menagerie was played live up to its first boss. Everything else in the three new dungeons, Heroic and Mythic too, is only tested with bots.
+> Version 0.8.0, tested on XI: Forever Offline v0.5.9, v0.5.10. Played live by one player with one squad at level 75. New in 0.7.0: the Rimehollow and the Whispering Maze were cleared live on Normal, the Sealed Menagerie was played live up to its first boss. Everything else in the three new dungeons, Heroic and Mythic too, is only tested with bots.
 
 **This is a public test, and the players decide where it goes.** The difficulties are a first try, balanced around a single squad. Your reports set the numbers, for these eight dungeons and for the ones that come after them. How much more gets made depends on whether people play it. See **Help shape it** below. Back up your world before you turn it on.
 
@@ -57,6 +57,8 @@ Each has four groups of enemies, two smaller bosses and a last boss.
 | Heal the tank! | It attacks much faster for a while, then tires |
 | Helpers coming! | Kill them, or hold out |
 | Berserk! | It hits harder until it falls |
+| Break the ice! | One of you is frozen (Marquis Velthaur): attack the crystal with their name on it and break it within 20 seconds, or it bursts and hurts them badly |
+| He changes! | Nothing hurts him for 8 seconds: heal up and take his helpers. Then he's back in a second form, harder and faster |
 
 With the Mistglass add-on (0.31.0 or newer) these show as banners, and so does the way to the next fight.
 

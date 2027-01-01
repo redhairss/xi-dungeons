@@ -17,7 +17,7 @@ D.pending = {} -- by player id: the run that is being made for them
 D.fallen  = {}
 
 D.settings = { minLevel = 70, health = 1, damage = 1, payTimes = 1, tankHelp = 25, grip = 1.2, allTiers = false, crystals = true, mythics = true, mythicPrice = 1500, popPrice = 1, travel = true, travelPrice = 0.1 }
-D.VERSION  = '0.7.0'
+D.VERSION  = '0.8.0'
 D.standard = {}
 for key, value in pairs(D.settings) do
     D.standard[key] = value -- (a report says what somebody changed)
@@ -77,7 +77,15 @@ D.tricks =
     ward    = { last = 15 },
     flurry  = { last = 12, tired = 12 },
     prayer  = { last = 9, heal = 0.10 },
+    -- ice around one of you: health of the ice (part of the boss's), and what it costs that one when it bursts by itself
+    freeze  = { last = 20, health = 0.05, hurts = 0.35 },
+    -- a second form: nothing hurts him while he changes, then he hits this much harder and faster (haste: 100 = 1%)
+    form    = { last = 8, damage = 1.10, haste = 1000 },
 }
+-- (model: a tall crystal, big enough to hide somebody inside)
+D.ice = { name = 'Living Ice', from = 'Snoll', zone = xi.zone.ULEGUERAND_RANGE, size = 1, model = 2351 }
+D.healers = { [xi.job.WHM] = true, [xi.job.RDM] = true, [xi.job.SCH] = true }
+D.armor = { xi.mod.UDMGPHYS, xi.mod.UDMGRANGE, xi.mod.UDMGMAGIC, xi.mod.UDMGBREATH }
 -- Effects that do nothing on a monster but can be read by the squad's Gambits, as in Boss Rush: "stun it now"
 D.sign = xi.effect.COMMITMENT
 D.prays = xi.effect.DEDICATION
@@ -229,6 +237,15 @@ end
 local function alert(run, text, ...)
     for _, player in ipairs(humansIn(run)) do
         player:printToPlayer('[Dungeon] ' .. string.format(text, ...), xi.msg.channel.NS_LINKSHELL)
+    end
+end
+
+-----------------------------------
+-- What a boss says (kind.lines), in the chat
+local function speak(run, foe, what)
+    local line = foe.kind.lines and foe.kind.lines[what]
+    if line then
+        tellAll(run, '%s: "%s"', foe.kind.name, line)
     end
 end
 
@@ -432,6 +449,7 @@ D.crowd = function(run, step)
     return list
 end
 
+D.newMoves = {} -- [a boss's id] = its moves in its second form
 local function makeFoe(run, kind, tier, spot, level, health, damage)
     local mob = run.object:insertDynamicEntity({
         objtype               = xi.objType.MOB,
@@ -448,8 +466,9 @@ local function makeFoe(run, kind, tier, spot, level, health, damage)
         minLevel              = level,
         maxLevel              = level,
         releaseIdOnDisappear  = true,
-        onMobMobskillChoose   = kind.moves and function()
-            return kind.moves[math.random(1, #kind.moves)]
+        onMobMobskillChoose   = kind.moves and function(mob)
+            local moves = D.newMoves[mob:getID()] or kind.moves -- (another list in a second form)
+            return moves[math.random(1, #moves)]
         end or nil,
         specialSpawnAnimation = false,
     })
@@ -457,6 +476,7 @@ local function makeFoe(run, kind, tier, spot, level, health, damage)
         error('no body for ' .. kind.name)
     end
 
+    D.newMoves[mob:getID()] = nil -- (ids are used again)
     mob:setSpawn(spot.x, spot.y, spot.z, 128)
     mob:spawn()
 
@@ -870,7 +890,31 @@ local function report(run, how)
     end
 end
 
+-- The one in the ice is free again. hurt: the ice burst by itself, that costs health but never kills.
+local function thaw(run, hurt)
+    local ice = run.ice
+    if not ice then
+        return
+    end
+
+    run.ice = nil
+    for _, member in ipairs(present(run)) do
+        if member:getID() == ice.who then
+            member:delStatusEffectSilent(xi.effect.TERROR)
+            if hurt and member:isAlive() then
+                member:setHP(math.max(1, member:getHP() - math.floor(member:getMaxHP() * D.tricks.freeze.hurts)))
+            end
+        end
+    end
+
+    if not ice.foe.dead then
+        ice.foe.dead = true
+        pcall(DespawnMob, ice.foe.id, run.object)
+    end
+end
+
 local function removeFoes(run)
+    thaw(run)
     for _, foe in ipairs(run.foes) do
         if not foe.dead then
             pcall(DespawnMob, foe.id, run.object)
@@ -878,6 +922,19 @@ local function removeFoes(run)
     end
 
     run.foes = {}
+end
+
+-- who helpers go for: the tank, or without one the first who stands
+local function preyOf(run)
+    local members = present(run)
+    local tank    = D.tankOf(members)
+    for _, member in ipairs(tank and {} or members) do
+        if member:isAlive() then
+            return member
+        end
+    end
+
+    return tank
 end
 
 -----------------------------------
@@ -902,14 +959,19 @@ D.start =
     end,
 
     helpers = function(run, foe)
-        local pos, target = foe.mob:getPos(), foe.mob:getTarget()
-        local count       = run.count >= 4 and 2 or 1
+        local pos    = foe.mob:getPos()
+        local target = foe.mob:getTarget() or preyOf(run)
+        local count  = run.count >= 4 and 2 or 1
         for n = 1, count do
             local spot = { x = pos.x + (n == 1 and 3 or -3), y = pos.y, z = pos.z + 2 }
             spot = run.zone:findClosestNavPoint(spot) or spot
             local helper = makeFoe(run, foe.kind.helper, 'helper', spot, math.max(1, foe.level - 6),
-                math.floor(foe.mob:getMaxHP() * D.tricks.helpers.health), math.floor(foe.damage * D.tricks.helpers.damage))
+                math.floor(foe.mob:getMaxHP() * D.tricks.helpers.health), math.floor(foe.damage * (foe.kind.helper.damage or D.tricks.helpers.damage)))
             helper.till = now() + D.tricks.helpers.last
+            if foe.kind.helper.regain then
+                helper.mob:setMod(xi.mod.REGAIN, foe.kind.helper.regain)
+            end
+
             run.foes[#run.foes + 1] = helper
             if target then
                 helper.mob:updateEnmity(target)
@@ -942,6 +1004,64 @@ D.start =
         alert(run, 'Stun or silence it! (%s)', foe.kind.name)
     end,
 
+    -- One of the squad freezes: never the tank or a healer, and a squad mate rather than a player. Break the ice to free them.
+    freeze = function(run, foe)
+        local members = present(run)
+        local tank    = D.tankOf(members)
+        local mates, players = {}, {}
+        for _, member in ipairs(members) do
+            if member:isAlive() and not (tank and member:getID() == tank:getID()) and not D.healers[member:getMainJob()] then
+                local list = isHuman(member) and players or mates
+                list[#list + 1] = member
+            end
+        end
+
+        local list = #mates > 0 and mates or players
+        if #list == 0 or run.count < 3 or run.ice then -- (too few to spare one)
+            D.start.charge(run, foe)
+            return
+        end
+
+        local who  = list[math.random(1, #list)]
+        -- the crystal closes around them, where they stand, and carries their name
+        local kind = setmetatable({ name = 'Frozen ' .. who:getName() }, { __index = D.ice })
+        local ice  = makeFoe(run, kind, 'helper', who:getPos(), math.max(1, foe.level - 6), math.max(1, math.floor(foe.mob:getMaxHP() * D.tricks.freeze.health)), 1)
+        ice.mob:setModelId(kind.model)
+        ice.mob:setAutoAttackEnabled(false)
+        ice.mob:setMobAbilityEnabled(false)
+        ice.mob:setMagicCastingEnabled(false)
+        ice.mob:setMobMod(xi.mobMod.NO_MOVE, 1)
+        local last = D.tricks.freeze.last
+        who:addStatusEffect(xi.effect.TERROR, { power = 1, duration = last + 5, origin = foe.mob })
+        run.foes[#run.foes + 1] = ice
+        run.ice = { who = who:getID(), name = who:getName(), foe = ice, till = now() + last }
+        speak(run, foe, 'freeze')
+        tellAll(run, '%s freezes %s! Attack the crystal around them: it has to break within %d seconds.', foe.kind.name, who:getName(), last)
+        alert(run, 'Break the ice! (%s)', who:getName())
+        local target = foe.mob:getTarget()
+        if target then
+            ice.mob:updateEnmity(target)
+        end
+    end,
+
+    -- At half health: he closes up, his helpers come, and he gets up in another body (kind.form).
+    form = function(run, foe)
+        foe.form = { till = now() + D.tricks.form.last }
+        for _, mod in ipairs(D.armor) do
+            foe.mob:setMod(mod, -10000)
+        end
+
+        foe.mob:setTP(0)
+        foe.mob:setAutoAttackEnabled(false)
+        foe.mob:setMobAbilityEnabled(false)
+        speak(run, foe, 'form')
+        tellAll(run, '%s changes! Nothing hurts him for %d seconds. Heal up and deal with his helpers.', foe.kind.name, D.tricks.form.last)
+        alert(run, 'He changes! Heal up. (%s)', foe.kind.name)
+        if foe.kind.helper then
+            D.start.helpers(run, foe)
+        end
+    end,
+
     rage = function(run, foe)
         foe.rage = 1500
         foe.mob:setMod(xi.mod.ATTP, 20)
@@ -951,8 +1071,97 @@ D.start =
     end,
 }
 
+-- Helpers that stand around get sent at the tank again.
+local function wakeHelpers(run)
+    for _, foe in ipairs(run.foes) do
+        if foe.tier == 'helper' and foe.till and not foe.dead and foe.mob:isSpawned() and foe.mob:getHP() > 0 and not foe.mob:isEngaged() and now() >= (foe.wakeAt or 0) then
+            foe.wakeAt = now() + 3
+            local target = preyOf(run)
+            if target then
+                foe.mob:updateEnmity(target)
+                foe.woken = (foe.woken or 0) + 1
+                if foe.woken == 2 then -- (the first look may come before it has started)
+                    quietly(event, run, 'an idle helper was sent in')
+                end
+            end
+        end
+    end
+end
+
+-- The ice around somebody: broken, burst by itself, or not needed any more.
+local function watchIce(run)
+    local ice = run.ice
+    if not ice then
+        return
+    end
+
+    local held
+    for _, member in ipairs(present(run)) do
+        held = held or (member:getID() == ice.who and member:isAlive())
+    end
+
+    if not held then
+        thaw(run)
+    elseif ice.foe.dead or not ice.foe.mob:isSpawned() or ice.foe.mob:getHP() <= 0 then
+        ice.foe.dead = true
+        thaw(run)
+        tellAll(run, 'The ice breaks! %s is free.', ice.name)
+        quietly(event, run, 'ice broken')
+    elseif not ice.warned and now() >= ice.till - D.tricks.freeze.last / 2 and now() < ice.till then
+        ice.warned = true
+        tellAll(run, '%s is still frozen! Target "Frozen %s" and break it: %d seconds left.', ice.name, ice.name, ice.till - now())
+        alert(run, 'Break the ice! (%s)', ice.name)
+    elseif now() >= ice.till then
+        thaw(run, true)
+        tellAll(run, 'The ice bursts! %s is free, but badly hurt.', ice.name)
+        alert(run, 'Heal %s!', ice.name)
+        quietly(event, run, 'ice burst')
+    end
+end
+
+local function rise(run, foe)
+    local mob, new = foe.mob, foe.kind.form
+    foe.form = nil
+    for _, mod in ipairs(D.armor) do
+        mob:setMod(mod, 0)
+    end
+
+    if new.model then
+        mob:setModelId(new.model)
+    end
+
+    D.newMoves[foe.id] = new.moves
+    foe.damage = math.floor(foe.damage * D.tricks.form.damage)
+    foe.rage   = math.max(foe.rage or 0, D.tricks.form.haste)
+    mob:setMod(xi.mod.HASTE_ABILITY, foe.rage)
+    setWeapon(foe, true)
+    mob:setAutoAttackEnabled(true)
+    mob:setMobAbilityEnabled(true)
+    speak(run, foe, 'risen')
+    tellAll(run, '%s', new.text)
+    alert(run, 'Second form! (%s)', foe.kind.name)
+end
+
 local function watchBoss(run, foe)
     local mob, t = foe.mob, now()
+    if foe.kind.lines then
+        if not foe.greeted and mob:isEngaged() then
+            foe.greeted = true
+            speak(run, foe, 'start')
+        elseif not foe.warned and mob:getHPP() <= 10 then
+            foe.warned = true
+            speak(run, foe, 'low')
+        end
+    end
+
+    if foe.form then
+        if t >= foe.form.till then
+            rise(run, foe)
+        end
+
+        return -- (nothing else happens while he changes)
+    end
+
     if foe.bareTill and t >= foe.bareTill then
         foe.bareTill = nil -- a move that never said it ended
         setWeapon(foe, true)
@@ -1019,12 +1228,18 @@ local function watchBoss(run, foe)
 
     local coming = foe.plan[1]
     local busy   = (foe.charge or foe.prayer) and not (run.tier.overlap and coming and coming[1] ~= 'charge' and coming[1] ~= 'prayer')
+    if coming and coming[1] == 'form' then -- (it waits until he is done with everything else)
+        busy = foe.charge or foe.prayer or foe.shell or foe.wardTill or foe.flurry
+    end
+
     if coming and mob:getHPP() <= coming[2] and not busy and not (coming[1] == 'shell' and (foe.shell or foe.wardTill)) and not (coming[1] == 'ward' and foe.shell) and not (coming[1] == 'flurry' and foe.flurry) then
         table.remove(foe.plan, 1)
         D.start[coming[1]](run, foe)
         quietly(event, run, '%s at %d%%', coming[1], mob:getHPP())
     end
 end
+
+D.watchBoss, D.watchIce, D.wakeHelpers = watchBoss, watchIce, wakeHelpers -- (for the tests)
 
 -----------------------------------
 -- The tank
@@ -1654,6 +1869,10 @@ local function tick(run)
 
         if standing == 0 then
             quietly(report, run, 'LOST')
+            if run.foes[1] and not run.foes[1].dead then
+                speak(run, run.foes[1], 'win')
+            end
+
             run.wipes, run.wipedAt = run.wipes + 1, run.at
             print(string.format('[dungeons] run %d: everybody fell at step %d', run.id, run.at))
             run.phase, run.ends, run.till = 'wiped', run.till, t + D.wipeRest
@@ -1687,6 +1906,8 @@ local function tick(run)
             end
         end
 
+        wakeHelpers(run)
+        watchIce(run)
         local left = 0
         for _, foe in ipairs(run.foes) do
             if not foe.dead and foe.mob:isSpawned() and foe.mob:getHP() > 0 then
@@ -1705,6 +1926,7 @@ local function tick(run)
         -- the boss is down: his helpers go with him
         local main = run.foes[1]
         if main and (main.tier == 'mini' or main.tier == 'boss') and (main.dead or main.mob:getHP() <= 0) then
+            speak(run, main, 'fall')
             removeFoes(run)
             left = 0
         end

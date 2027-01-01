@@ -121,6 +121,15 @@ def main():
                 z.write(full, item)
     with open(path, "rb") as src, open(os.path.join(DIST, "mod.json"), "wb") as out:
         out.write(src.read())
+    # Only our own scripts and texts go out: no game files, models or pictures
+    with zipfile.ZipFile(zip_path) as z:
+        odd = [n for n in z.namelist() if not n.endswith("/") and not n.lower().endswith((".lua", ".yaml", ".json", ".md", ".py")) and n != "LICENSE"]
+    tracked = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
+    odd += [n for n in tracked if n.lower().endswith((".dat", ".blend", ".glb", ".fbx", ".obj"))]
+    if odd:
+        os.remove(zip_path)
+        fail("these files must not be published: " + ", ".join(odd[:10]))
+    print("  only scripts and texts inside: no models, no game files")
     sums = []
     for name in (zip_name, "mod.json"):
         with open(os.path.join(DIST, name), "rb") as f:

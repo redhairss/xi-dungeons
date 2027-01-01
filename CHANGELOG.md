@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 (31 December 2026)
+
+- **New fight: Marquis Velthaur**, the last boss of the Rimehollow.
+  - **He freezes one of you** in a tall crystal with their name on it, like "Frozen Aldric". Attack it and break it within 20 seconds, or it bursts and hurts them badly (it never kills). It's never the tank or a healer, and a squad mate goes before a player. With fewer than three of you he winds up for a big hit instead.
+  - **At half health he changes.** For 8 seconds nothing hurts him while his heralds come (kill them first, they hit hard). Then he's back in another body, with a new attack, and hits harder and faster.
+  - **He talks**: at the start, during the fight and at the end.
+
 ## 0.7.0 (30 December 2026)
 
 - **Three new dungeons**, which makes eight:
